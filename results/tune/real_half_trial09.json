@@ -1,0 +1,13 @@
+{
+ "arm": "real_half",
+ "trial": 9,
+ "cfg": {
+  "lr": 0.00041362507988818936,
+  "weight_decay": 0.005151550316139072,
+  "head_init_mult": 0.7112802444926014
+ },
+ "acc": 74.18,
+ "train_seconds": 14.73191934800002,
+ "diverged": false,
+ "final_loss": 0.6816222667694092
+}

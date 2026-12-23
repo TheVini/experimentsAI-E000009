@@ -1,0 +1,5 @@
+arm: real_half
+head_init_mult: 0.2708969612897514
+lr: 0.008835368711623758
+val_acc: 83.74
+weight_decay: 0.00034940088887528206

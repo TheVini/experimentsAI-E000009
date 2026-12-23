@@ -1,0 +1,138 @@
+id: E000009
+title: Quaternion vs real layers, parameter-matched, on CIFAR-10
+slug: quaternion-layers
+status: concluded
+derived_from: null
+techniques:
+- quaternion neural networks
+- Hamilton product
+- parameter-matched comparison
+references:
+- title: Zhu et al. Quaternion Convolutional Neural Networks (arXiv:1903.00658)
+  url: https://arxiv.org/abs/1903.00658
+  reason: quaternion CNNs on CIFAR-10
+- title: AlgebraNets (arXiv:2006.07360)
+  url: https://arxiv.org/abs/2006.07360
+  reason: quaternion CIFAR networks, parameter savings
+- title: Neural Networks at a Fraction with Pruned Quaternions (arXiv:2308.06780)
+  url: https://arxiv.org/abs/2308.06780
+  reason: pruned quaternion networks
+- title: Statistical Analysis of the Impact of Quaternion Components in CNNs (arXiv:2409.00140)
+  url: https://arxiv.org/abs/2409.00140
+  reason: component analysis
+- title: Quaternion CNNs for end-to-end ASR (arXiv:1806.07789); Speech recognition with quaternion NN (arXiv:1811.09678)
+  url: https://arxiv.org/abs/1806.07789
+  reason: speech applications
+- title: Gaudet and Maida. Deep Quaternion Networks (2018)
+  url: ''
+  reason: background knowledge
+- title: Krizhevsky. Learning Multiple Layers of Features from Tiny Images (2009)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  reason: CIFAR-10
+pros:
+- Quaternion layers equal a parameter-matched real network (+0.07 pp) with a quarter of the parameters per layer at equal
+  width
+cons:
+- No accuracy benefit at matched size
+- Same-width quaternion loses 3.79 pp
+- Double-width quaternion is 0.5 pp below real and 2.5x slower to train
+potential_benefits: Parameter reduction by weight sharing, not accuracy
+fields:
+- image classification
+- hypercomplex networks
+conclusion: At matched parameters quaternion layers are equivalent to real layers (+0.07 pp); at equal width they lose 3.8
+  pp
+concluded_on: '2026-12-20'
+hypothesis:
+  h1: CIFAR-10 test accuracy of quaternion layers differs from the parameter-matched real network (half width) by >= 1.0 pp
+    (two-sided).
+  h0: '|difference| >= 1.0 pp rejected only if TOST (alpha 0.05, margin 1.0 pp) shows equivalence.'
+  preregistered_on: 2026-12-20
+findings:
+- id: F-024
+  kind: 'null'
+  statement: 'Quaternion layers vs a parameter-matched real network (half width), CIFAR-10 CNN, 92-96k parameters: Δ = +0.07
+    pp (95% CI [−0.20, +0.33], n = 10 seeds per arm, d = +0.24, Holm p = 0.60; TOST ±1 pp p = 5e−7): equivalent.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-025
+  kind: 'null'
+  statement: 'Quaternion network at double width (369k parameters) vs real baseline (363k): Δ = −0.50 pp (95% CI [−0.75, −0.25],
+    d = −1.86, Holm p = 0.0012; TOST ±1 pp p = 2.6e−4): equivalent within 1 pp; 2.5x training time.'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+- id: F-026
+  kind: negative
+  statement: 'Quaternion layers at the same width as the real baseline (1/4 of the parameters in the swapped layers): Δ =
+    −3.79 pp (95% CI [−4.01, −3.57], d = −16.07, Holm p = 1e−17).'
+  leads_to: []
+  contradicted_by: []
+  supersedes: []
+ers:
+  conclusion:
+    date: '2026-12-20'
+    N: 0.5
+    E: 4.0
+    R: 2.5
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Quaternion-vs-real comparisons at matched parameters exist; re-test with 10 seeds and equal tuning. 2 web queries,
+        abstract-level.
+      E: '10 seeds per arm. Quaternion layers are equivalent to a parameter-matched real network (+0.07 pp, CI -0.20 to +0.33, TOST +-1 pp p = 5e-7) and, at double width, equivalent within 1 pp (-0.50 pp, TOST p = 2.6e-4); at the same width as the real baseline they lose 3.79 pp (d = -16.07, Holm p = 1e-17). Two tight equivalences and one very large confirmed loss; one dataset and architecture and a generic initialisation keep it at 4.'
+      R: Code, uv.lock, public dataset, logs; not run from a fresh clone, not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept.'
+      A: No accuracy benefit at matched size; the parameter saving is real but known.
+      C: Hypercomplex networks are a steady niche with little current attention.
+    search_queries:
+    - quaternion neural networks convolutional parameter reduction vs real-valued baseline CIFAR-10 Gaudet Maida Zhu quaternion
+      CNN comparison
+    - quaternion networks fair comparison real-valued networks same parameter count do quaternions help Hamilton product
+  last_commit:
+    date: '2026-12-22'
+    N: 0.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Quaternion-vs-real comparisons at matched parameters exist; re-test with 10 seeds and equal tuning. 2 web queries,
+        abstract-level.
+      E: 'Rescored 2026-12-22: E re-applied from the rubric (equivalence shown scores 3; 10 seeds with d >= 1.2 and p < 0.001
+        on one data set scores 4). Value at conclusion was 4 (10 seeds, tight equivalence for two matched pairs, large effect
+        at equal width; one dataset/architecture, generic init.)'
+      R: 'Rescored 2026-12-22: R = 3.0, the rubric anchor (one-command reproduction with pinned environment); earlier R values
+        of 2.5 or 3.5 were not distinguished by evidence. Value at conclusion was 2.5 (Code, uv.lock, public dataset, logs;
+        not run from a fresh clone, not bit-deterministic.)'
+      T: 'TRL 3: experimental proof of concept.'
+      A: No accuracy benefit at matched size; the parameter saving is real but known.
+      C: Hypercomplex networks are a steady niche with little current attention.
+    search_queries:
+    - quaternion neural networks convolutional parameter reduction vs real-valued baseline CIFAR-10 Gaudet Maida Zhu quaternion
+      CNN comparison
+    - quaternion networks fair comparison real-valued networks same parameter count do quaternions help Hamilton product
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- quaternion neural networks
+- Hamilton product
+- parameter-matched comparison
+- negative results
+- reproducibility
+abstract: Quaternion neural networks are reported to match real networks with about a quarter of the parameters, but many
+  comparisons match width instead of parameter count. In a small CIFAR-10 CNN we compare quaternion (Hamilton-product) layers
+  with real layers at matched parameters, with equal tuning (12 trials per arm), 10 seeds and pre-registered tests. A quaternion
+  network is equivalent to a half-width real network with the same parameter count (Δ = +0.07 pp, TOST p = 5e−7), and a double-width
+  quaternion network is equivalent to the real baseline (Δ = −0.50 pp) at 2.5× the training time. At equal width the quaternion
+  network loses 3.8 pp. In this setting the quaternion structure behaves like parameter sharing without a measurable accuracy
+  advantage.

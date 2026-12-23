@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000009: Quaternion vs real layers, parameter-matched, on CIFAR-10"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: CC-BY-4.0
+# PLACEHOLDER: add `repository-code:` and `doi:` once the public repository and a Zenodo record exist.
+abstract: "Quaternion neural networks are reported to match real networks with about a quarter of the parameters, but many comparisons match width instead of parameter count. In a small CIFAR-10 CNN we compare quaternion (Hamilton-product) layers with real layers at matched parameters, with equal tuning (12 trials per arm), 10 seeds and pre-registered tests. A quaternion network is equivalent to a half-width real network with the same parameter count (Δ = +0.07 pp, TOST p = 5e−7), and a double-width quaternion network is equivalent to the real baseline (Δ = −0.50 pp) at 2.5× the training time. At equal width the quaternion network loses 3.8 pp. In this setting the quaternion structure behaves like parameter sharing without a measurable accuracy advantage."
+keywords:
+  - "quaternion neural networks"
+  - "Hamilton product"
+  - "parameter-matched comparison"
+  - "negative results"
+  - "reproducibility"

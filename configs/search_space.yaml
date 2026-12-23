@@ -1,0 +1,17 @@
+# Hyperparameter search space, identical for every arm (equal tuning budget).
+# Trial i of every arm uses the SAME sampled values (sampler seeded by `sampler_seed`).
+sampler_seed: 20261219
+n_trials: 12
+epochs_tune: 15          # 45k train / 5k validation split, one training seed (1000)
+epochs_final: 30         # full 50k train, evaluated on the 10k test set at the last epoch
+tune_seed: 1000
+batch_size: 256
+lr:            {dist: loguniform, low: 3.0e-4, high: 1.0e-2}
+weight_decay:  {dist: loguniform, low: 1.0e-5, high: 1.0e-1}
+head_init_mult: {dist: loguniform, low: 0.1,    high: 3.0}
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+arms:
+  real:       "real conv 64-64-128-128 + head 256 (baseline)"
+  quat:       "same widths, quaternion (Hamilton) layers in convs 2-4 and the head: about 1/4 of the parameters of those layers"
+  real_half:  "parameter-matched control: real network at half width (32-32-64-64, head 128), about the same parameters as `quat`"
+  quat_w2:    "quaternion at double width (128-128-256-256, head 512), parameter count close to `real`"
